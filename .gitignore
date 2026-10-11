@@ -1,0 +1,90 @@
+# ==========================================================================
+# WYT_Notes 版本库 · 忽略清单
+# 原则：只把「可复习的文本泥板」与必需的配置纳入版本库；
+#       虚拟环境、编译产物、系统与编辑器垃圾一律排除。
+# ==========================================================================
+
+# ---- Python 虚拟环境 / 缓存 ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- C / C++ 编译产物 ----
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.ilk
+*.pdb
+*.gch
+*.d
+*.stackdump
+*.dSYM/
+
+# ---- 构建 / 输出目录 ----
+output/
+build/
+dist/
+
+# ---- 编辑器 / IDE 的本地文件 ----
+# 说明：.vscode/ 是库的一部分（见 README），保留跟踪；
+#       仅忽略其中的本地缓存与日志。
+.vscode/ipch/
+.vscode/*.log
+*.code-workspace
+.history/
+
+# ---- Obsidian 库的易变状态 ----
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# ---- 操作系统垃圾 ----
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ---- 临时 / 备份文件 ----
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+~$*
+
+# ---- 合并 / 补丁残留 ----
+*.orig
+*.rej
+
+# ---- 其他 IDE 的本地目录 ----
+.vs/
+.idea/
+*.suo
+*.user
+
+# ---- AI 助手工具的本地状态 ----
+.claude/
+.copilot/
+.qwen/
+
+# ---- 教材 PDF ----
+# 默认「纳入」版本库（README 的目录结构已包含这些 PDF）。
+# 若只想提交纯文本笔记、不纳入大体积 PDF，取消下一行注释即可：
+#*.pdf

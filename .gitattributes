@@ -1,0 +1,33 @@
+# ==========================================================================
+# WYT_Notes 版本库 · 换行符规范化
+# 内部一律存为 LF，检出时按平台还原，避免跨机 diff 抖动。
+# ==========================================================================
+
+* text=auto
+
+# ---- 明确按文本处理（LF 入库）----
+*.md        text eol=lf
+*.markdown  text eol=lf
+*.txt       text eol=lf
+*.c         text eol=lf
+*.h         text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.drawio    text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+
+# ---- Windows 脚本保持 CRLF ----
+*.ps1       text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# ---- 二进制：禁止任何换行符转换 ----
+*.pdf   -text
+*.png   -text
+*.jpg   -text
+*.jpeg  -text
+*.gif   -text
+*.svg   text eol=lf
+*.zip   -text
