@@ -47,10 +47,15 @@ dist/
 .history/
 
 # ---- Obsidian 库的易变状态 ----
-.obsidian/workspace.json
-.obsidian/workspace-mobile.json
-.obsidian/cache
-.trash/
+# 注：本库的配置目录名为 .WYT_Notes（Obsidian 按仓库名生成），
+#     同时兼容默认名称 .obsidian。
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache
+**/.WYT_Notes/workspace.json
+**/.WYT_Notes/workspace-mobile.json
+**/.WYT_Notes/cache
+**/.trash/
 
 # ---- 操作系统垃圾 ----
 Thumbs.db
@@ -83,6 +88,12 @@ $RECYCLE.BIN/
 .claude/
 .copilot/
 .qwen/
+
+# ---- 嵌套的独立版本库 ----
+# 这些目录各自带有 .git，是独立的仓库，不属于本库；
+# 若不排除，git 只会记下一条缺少 .gitmodules 的「嵌入仓」条目。
+/git/
+/Tic_Tac_Toe/
 
 # ---- 教材 PDF ----
 # 默认「纳入」版本库（README 的目录结构已包含这些 PDF）。

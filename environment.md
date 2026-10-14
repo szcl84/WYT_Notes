@@ -1,0 +1,109 @@
+# WYT_Notes 工作区环境
+
+> 本文件由环境扫描生成于 2026-10-13（Asia/Shanghai）。
+> 用途：供 AI 代理在会话中快速校准环境认知；凡涉及编译、运行、调试、路径与环境配置之事，应先读取本文件。
+> 若发现与实际不符，以实地勘察为准，并顺手更新本文件。
+
+## 1. 系统与编辑器
+
+| 项目 | 值 |
+| ---- | ---- |
+| 操作系统 | Windows 10 Home China 25H2（Build 26200.9457） |
+| 用户 | richardo.m.lu |
+| VS Code | 1.141.0（x64，commit 2a59476c9b），安装于 `D:\Microsoft VS Code` |
+| 用户配置 | `%APPDATA%\Code\User\`（settings.json、mcp.json、chatLanguageModels.json） |
+| 默认终端 | Git Bash（`C:\Program Files\Git\bin\bash.exe`）；另有 Windows PowerShell 5.1 |
+| Agent 宿主 | agent-host-copilotcli（DeepSeek 模型接入，见 chatLanguageModels.json） |
+
+关键用户级设置（`%APPDATA%\Code\User\settings.json`）：
+
+- `C_Cpp.default.compilerPath` = `D:/mingw64/bin/gcc.exe`
+- `c-cpp-compile-run.c-compiler` = `D:\mingw64\bin\gcc.exe`
+- 保存自动格式化：默认 Prettier，C/C++ 用 cpptools
+- `chat.mcp.gallery.enabled: true`
+
+## 2. 已安装扩展（用户级）
+
+- 编译/构建：ms-vscode.cpptools-extension-pack（cpptools、cmake-tools、cpp-devtools 等）、formulahendry.code-runner
+- Python：ms-python.python、ms-python.vscode-pylance、ms-python.debugpy、ms-python.vscode-python-envs
+- 编辑体验：esbenp.prettier-vscode、yzhang.markdown-all-in-one、hediet.vscode-drawio、usernamehw.errorlens、shalldie.background、vizards.deepseek-v4-for-copilot
+- 其它：mccarter.start-git-bash、中/繁语言包
+
+## 3. MCP 服务器
+
+用户级 `%APPDATA%\Code\User\mcp.json`（全局，所有工作区通用；**新会话生效**）：
+
+| 名称（tools 引用名） | 类型 | 说明 |
+| ---- | ---- | ---- |
+| `io.github.github/github-mcp-server` | HTTP | GitHub 官方 MCP（api.githubcopilot.com） |
+| `io.github.upstash/context7` | HTTP | Context7 文档查询（需 Authorization 输入） |
+| `memory` | stdio | 记忆之匣：`npx -y @modelcontextprotocol/server-memory`，`MEMORY_FILE_PATH=D:\memory\memory.jsonl` |
+| `pylance mcp server` | HTTP | 由 Pylance 扩展提供（本地端口，自动注入） |
+
+- 在 agent 文件（如 `gilgamesh-math-throne.agent.md`、`ranni_dark_moon_princess.md`）的 `tools` 中引用整座服务器：`'<名称>/*'`，例如 `'memory/*'`、`'io.github.upstash/context7/*'`。
+- 记忆文件：`D:\memory\memory.jsonl`（JSONL 知识图谱；写入期间同级可能出现 `*.lock` 临时锁，属正常）。
+- 注：`D:\memory\memory.jsonl.txt` 为误建的空文件，可删。
+
+## 4. 工具链
+
+- C：gcc 16.1.0、gdb 17.2 @ `D:\mingw64\bin\`（建议参数 `-Wall -Wextra -g -std=c11`）
+- Node.js v24.21.0、npm/npx 11.19.0 @ `C:\Program Files\nodejs\`（在 Machine PATH 中）
+- Python 3.14.8 @ `.venv\Scripts\python.exe`（工作区虚拟环境）
+- Git 2.56.0.windows.2
+- PowerShell 5.1（不支持 `&&`、`||`、`??` 等 PS7 语法）
+
+> 沙盒提示：代理会话终端进程的 PATH 可能不含 Machine 条目（如 nodejs）。若 `node`/`npx` 报「无法识别」，先执行 `$env:Path = 'C:\Program Files\nodejs;' + $env:Path` 再调用。
+
+## 5. 工作区结构（WYT_Notes）
+
+```
+WYT_Notes/
+├─ README.md / SKILL.md            ← 全库地图 / 技能文件
+├─ ranni_dark_moon_princess.md     ← 菈妮从者卷轴（未跟踪）
+├─ environment.md                  ← 本文件
+├─ .vscode/                        ← 根编辑器配置（tasks.json：gcc 默认构建任务；settings.json：Python 环境绑定、格式化）
+├─ C_Language/
+│  ├─ Books/                       ← 教材 PDF（C Primer Plus、C语言程序设计：现代方法）
+│  ├─ Code/                        ← test.c、test.drawio（+ test.exe）
+│  ├─ .vscode/                     ← 仅 compilerPath
+│  └─ Notes/                       ← 第1–14周笔记、inventory.md、.vscode/（tasks+launch）、output/（编译产物，已忽略）
+├─ Mathematics/
+│  ├─ Calculus/                    ← 普林斯顿微积分读本：第1–14章笔记
+│  └─ Linear Algebra/              ← Strang 线代导论：第1–4章笔记
+├─ git/                            ← Git 学习笔记（独立 .git 仓库）
+└─ Tic_Tac_Toe/                    ← C 井字棋项目（独立 .git 仓库，含 .c 与 .drawio）
+```
+
+学习进度（截至 2026-10-13）：C 语言第 1–14 周 ✅；微积分第 1–14 章 ✅；线性代数第 1–4 章 ✅。
+
+## 6. C 编译与调试律法
+
+- 根 `.vscode/tasks.json`：任务「C/C++: gcc.exe 生成活动文件」（cppbuild，gcc @ `D:/mingw64/bin`，`-g`，problemMatcher `$gcc`，默认构建组）。
+- `C_Language/Notes/.vscode/`：同名 tasks.json + launch.json（cppdbg，gdb 17.2，`externalConsole: true`，preLaunchTask 同上）——调试用配置。
+- 注意：单一文件夹工作区只读取根 `.vscode/`；`C_Language/**` 内的配置仅在以其为根打开或直接命令行调用时生效（参见 README「待整理」）。
+- Code Runner 已安装，可右键一键运行；gcc/gdb 实际版本以 `--version` 实测为准。
+
+## 7. Git 状态（2026-10-13）
+
+- 主仓库：`WYT_Notes`，分支 `main`，**无远程**（`git remote -v` 为空）。
+- 未提交：`.vscode/settings.json`（已修改）、`Tic_Tac_Toe/`、`git/`、`ranni_dark_moon_princess.md`（未跟踪）。
+- `.gitignore` 排除：`.venv/`、编译产物（`*.exe`、`output/`、`build/` 等）、`.copilot/`、`.claude/`、`.qwen/` 等。
+
+## 8. 笔记约定（摘要）
+
+- 文件名：`第N周.md`、`第N章·标题.md`；每科 `MOC.md` 总索引；`inventory.md` 为 C 语言索引。
+- frontmatter 统一字段：`title / tags / date / status / chapter / textbook`。
+- 公式用 LaTeX（`$行内$`、`$$独立$$`）；双链用 Obsidian 风格 `[[...]]`。
+
+## 9. 重要路径速查
+
+| 用途 | 路径 |
+| ---- | ---- |
+| 记忆之匣文件 | `D:\memory\memory.jsonl` |
+| 全局 MCP 配置 | `%APPDATA%\Code\User\mcp.json` |
+| 菈妮卷轴（工作区） | `WYT_Notes\ranni_dark_moon_princess.md` |
+| 菈妮卷轴（代理目录） | `~\.copilot\agents\ranni_dark_moon_princess.md` |
+| 吉尔伽美什卷轴（代理目录） | `~\.copilot\agents\gilgamesh-math-throne.agent.md` |
+| C 编译器 / 调试器 | `D:\mingw64\bin\gcc.exe` / `D:\mingw64\bin\gdb.exe` |
+| Python（venv） | `WYT_Notes\.venv\Scripts\python.exe` |
+| 构建任务配置 | `WYT_Notes\.vscode\tasks.json` |
