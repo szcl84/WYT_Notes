@@ -88,11 +88,13 @@ WYT_Notes/
 - 注意：单一文件夹工作区只读取根 `.vscode/`；`C_Language/**` 内的配置仅在以其为根打开或直接命令行调用时生效（参见 README「待整理」）。
 - Code Runner 已安装，可右键一键运行；gcc/gdb 实际版本以 `--version` 实测为准。
 
-## 7. Git 状态（2026-10-13）
+## 7. Git 状态（2026-10-15）
 
 - 主仓库：`WYT_Notes`，分支 `main`，**无远程**（`git remote -v` 为空）。
-- 未提交：`.vscode/settings.json`（已修改）、`Tic_Tac_Toe/`、`git/`、`ranni_dark_moon_princess.md`（未跟踪）。
+- 近期提交：`10dd328` → `20035c5`（笔记迁入 knowledge box/）→ `a564fae`（吸收嵌套仓）→ `bb4fe56`（新增 第9章·补遗 + 订正本卷轴）。
+- 自动提交脚本：`git-setup.ps1`（内部 `git add -A` 后提交；约定消息风格 `chore:` / `docs(领域):`）。
 - `.gitignore` 排除：`.venv/`、编译产物（`*.exe`、`output/`、`build/` 等）、`.copilot/`、`.claude/`、`.qwen/` 等。
+- 提交时若遇 CRLF 警告（`CRLF will be replaced by LF`）属正常。
 
 ## 8. 笔记约定（摘要）
 
