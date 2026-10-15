@@ -10,7 +10,7 @@
 | ---- | ---- |
 | 操作系统 | Windows 10 Home China 25H2（Build 26200.9457） |
 | 用户 | richardo.m.lu |
-| VS Code | 1.141.0（x64，commit 2a59476c9b），安装于 `D:\Microsoft VS Code` |
+| VS Code | 1.141.2（x64），安装于 `D:\Microsoft VS Code`；应用载荷在**版本化子目录**中，现为 `D:\Microsoft VS Code\16507d91be\resources\app\`（2026-10-14 由 1.141.0 更新而来，旧目录 `2a59476c9b` 已被清除） |
 | 用户配置 | `%APPDATA%\Code\User\`（settings.json、mcp.json、chatLanguageModels.json） |
 | 默认终端 | Git Bash（`C:\Program Files\Git\bin\bash.exe`）；另有 Windows PowerShell 5.1 |
 | Agent 宿主 | agent-host-copilotcli（DeepSeek 模型接入，见 chatLanguageModels.json） |
@@ -28,6 +28,11 @@
 - Python：ms-python.python、ms-python.vscode-pylance、ms-python.debugpy、ms-python.vscode-python-envs
 - 编辑体验：esbenp.prettier-vscode、yzhang.markdown-all-in-one、hediet.vscode-drawio、usernamehw.errorlens、shalldie.background、vizards.deepseek-v4-for-copilot
 - 其它：mccarter.start-git-bash、中/繁语言包
+
+> 背景插件 `shalldie.background`（3.1.0）：注入点为 `…\16507d91be\resources\app\out\vs\code\electron-browser\workbench\workbench.html`（改写该 HTML + 内联脚本，`<!-- vscode-background-start … end -->` 包裹）。
+> - **VS Code 每次更新都会换掉载荷目录 → 旧补丁随旧目录消失**，须重启 VS Code 让插件重新打补丁。
+> - 分区配置：`background.editor / sidebar / panel / fullscreen`；「面板（panel）」即终端所在区域（选择器 `.split-view-view>.part.panel::after`）。
+> - 本地图片路径直接写**文件路径**即可（插件内部转 `vscode-file://vscode-app/…`）；**图片文件被移动/重命名时插件不报错、静默不显示**。
 
 ## 3. MCP 服务器
 
@@ -74,7 +79,7 @@ WYT_Notes/
 └─ Tic_Tac_Toe/                    ← C 井字棋项目（独立 .git 仓库，含 .c 与 .drawio）
 ```
 
-学习进度（截至 2026-10-13）：C 语言第 1–14 周 ✅；微积分第 1–14 章 ✅；线性代数第 1–4 章 ✅。
+学习进度（以本人自述为准）：C 语言第 1–14 周 ✅；线性代数第 1–4 章 ✅。微积分泥板/MOC 虽记 1–14 章，但 2026-10-15 本人自述为「第8章学完、正进入第9章」——**以其自述为准**。
 
 ## 6. C 编译与调试律法
 
