@@ -71,6 +71,7 @@ WYT_Notes/
 │  ├─ Books/                       ← 教材 PDF（C Primer Plus、C语言程序设计：现代方法）
 │  ├─ Code/                        ← test.c、test.drawio（+ test.exe）
 │  ├─ .vscode/                     ← 仅 compilerPath
+│  ├─ ACM_Preparation/              ← ACM 赛前十天集训（README、notes/、practice/、output/）
 │  └─ Notes/                       ← 第1–14周笔记、inventory.md、.vscode/（tasks+launch）、output/（编译产物，已忽略）
 ├─ Mathematics/
 │  ├─ Calculus/                    ← 普林斯顿微积分读本：第1–14章笔记

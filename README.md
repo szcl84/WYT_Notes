@@ -33,6 +33,7 @@ WYT_Notes/
    ├─ Books/                          ← 《C Primer Plus》《C语言程序设计：现代方法》
    ├─ Code/                           ← test.c、test.drawio
    ├─ .vscode/                        ← C 编译器路径
+   ├─ ACM_Preparation/                ← ACM 赛前十天集训（README + notes/ + practice/）
    └─ Notes/
       ├─ inventory.md                 ← C 语言笔记索引
       ├─ 第 1 周 ～ 第 14 周.md
