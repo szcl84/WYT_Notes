@@ -1,0 +1,13 @@
+﻿{
+  "name": "wyt_notes",
+  "version": "1.0.0",
+  "description": "> 数学（微积分 / 线性代数）与 C 语言的学习笔记。以 Obsidian 风格的 `[[双链]]` 组织，每科一份 `MOC.md` 作总索引。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
