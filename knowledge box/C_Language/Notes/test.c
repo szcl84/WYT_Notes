@@ -1,54 +1,35 @@
 ﻿#include <stdio.h>
 
+int SumOfPrimes(int x)
+{
+    int n;
+    int k;
+    int sum = 0;
+    for (n = 2; n < x; n++)
+    {
+        int is_prime = 1;
+        for (k = 2; k < n; k++)
+        {
+            if (n % k == 0)
+            {
+                is_prime = 0;
+                break;
+            }
+        }
+        if (is_prime == 1)
+        {
+            sum += n;
+        }
+    }
+    return sum;
+}
 int main(void)
 {
-    int n = 0, m = 0, hx = 0, hy = 0;
-    scanf("%d %d %d %d", &n, &m, &hx, &hy);
-
-    long long dp[25][25] = {{0}};
-    int blocked[25][25] = {{0}};
-
-    int dx[9] = {0, -2, -1, 1, 2, 2, 1, -1, -2};
-    int dy[9] = {0, 1, 2, 2, 1, -1, -2, -2, -1};
-
-    for (int k = 0; k < 9; k++)
+    int num;
+    if (scanf("%d", &num) != 1)
     {
-        int x = hx + dx[k];
-        int y = hy + dy[k];
-
-        if (x < 0 || x > n || y < 0 || y > m)
-        {
-            continue; /* 棋盘之外，弃之 */
-        }
-
-        blocked[x][y] = 1;
+        return 1;
     }
-
-    for (int i = 0; i <= n; i++)
-    {
-        for (int j = 0; j <= m; j++)
-        {
-            if (blocked[i][j])
-            {
-                continue; /* dp 保持 0 */
-            }
-            if (i == 0 && j == 0)
-            {
-                dp[i][j] = 1;
-                continue;
-            }
-            dp[i][j] = 0;
-            if (i > 0)
-            {
-                dp[i][j] += dp[i - 1][j];
-            }
-            if (j > 0)
-            {
-                dp[i][j] += dp[i][j - 1];
-            }
-        }
-    }
-
-    printf("%lld\n", dp[n][m]);
+    printf("%d", SumOfPrimes(num));
     return 0;
 }

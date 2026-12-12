@@ -10,7 +10,7 @@
     "code-runner.runInTerminal": true,
     "code-runner.saveFileBeforeRun": true,
     "code-runner.executorMap": {
-        "c": "cd $dir && gcc -Wall -Wextra -std=c11 -g $fileName -o $fileNameWithoutExt.exe && ./$fileNameWithoutExt.exe"
+        "c": "\"D:/mingw64/bin/cr.cmd\" \"$fileName\""
     },
     "C_Cpp.default.compilerPath": "D:/mingw64/bin/gcc.exe",
     "C_Cpp.default.cStandard": "c11",
@@ -28,5 +28,7 @@
         "markdown": false,
         "scminput": false
     },
-    "github.copilot.nextEditSuggestions.enabled": false
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.fileDirectoryAsCwd": true
 }

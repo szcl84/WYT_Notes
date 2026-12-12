@@ -1,0 +1,564 @@
+{
+ "version": 1,
+ "meta": {
+  "min_players": 1,
+  "max_players": 4,
+  "dice": 20,
+  "damage_rounding": "plus_one",
+  "party_scaling": {
+   "1": {
+    "enemy_hp": 0.34,
+    "enemy_attack": 1.0,
+    "player_hp": 1.5
+   },
+   "2": {
+    "enemy_hp": 0.62,
+    "enemy_attack": 1.0,
+    "player_hp": 1.18
+   },
+   "3": {
+    "enemy_hp": 0.81,
+    "enemy_attack": 1.0,
+    "player_hp": 1.08
+   },
+   "4": {
+    "enemy_hp": 1.0,
+    "enemy_attack": 1.0,
+    "player_hp": 1.0
+   }
+  }
+ },
+ "items": {
+  "alexander_shard": {
+   "name": "亚历山大的碎片",
+   "desc": "战士壶亚历山大的碎片。攻击伤害 ×1.5。",
+   "attack_multiplier": 1.5
+  }
+ },
+ "events": {
+  "wandering_knight": {
+   "name": "流浪骑士",
+   "kind": "check",
+   "category": "战斗事件",
+   "text": "一名失去主人的流浪骑士挡在路中央，甲胄锈迹斑斑，剑却仍握得很稳。",
+   "dc": 10,
+   "success": {
+    "text": "你抢在骑士举盾之前击中了他，从他身上剥下一片还算完整的甲叶。",
+    "effects": [
+     {
+      "type": "stat_buff",
+      "target": "actor",
+      "stat": "armor",
+      "value": 1,
+      "scope": "run"
+     }
+    ]
+   },
+   "failure": {
+    "text": "骑士的剑锋擦过你的肩头，血顺着衣襟淌下来。",
+    "effects": [
+     {
+      "type": "damage",
+      "target": "actor",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "rotten_kindred": {
+   "name": "腐败眷属",
+   "kind": "check",
+   "category": "战斗事件",
+   "text": "一簇腐败眷属从腐叶堆里钻出，虫翅摩擦的声音让人头皮发麻。",
+   "dc": 11,
+   "success": {
+    "text": "你一脚踩碎了它们的主巢，从残骸里挑起一枚还在微微发烫的虫核。",
+    "effects": [
+     {
+      "type": "stat_buff",
+      "target": "actor",
+      "stat": "attack",
+      "value": 1,
+      "scope": "run"
+     }
+    ]
+   },
+   "failure": {
+    "text": "腐液溅了你一身，皮肤上浮起细密的红痕。",
+    "effects": [
+     {
+      "type": "damage",
+      "target": "actor",
+      "value": 1
+     }
+    ]
+   }
+  },
+  "alexander_pact": {
+   "name": "战士壶 · 亚历山大的约定",
+   "kind": "check",
+   "category": "判定事件",
+   "text": "一只巨大的战士壶卡在岩缝里，瓮声瓮气地喊你帮忙推一把。",
+   "dc": 12,
+   "success": {
+    "text": "壶身终于脱困。为了谢你，他从自己身上敲下一块碎片递过来。",
+    "effects": [
+     {
+      "type": "loot",
+      "item": "alexander_shard"
+     }
+    ]
+   },
+   "failure": {
+    "text": "你使了半天劲，壶纹丝不动。他倒是不恼，只让你先去忙。",
+    "effects": []
+   }
+  },
+  "erdtree_prayer": {
+   "name": "黄金树祈祷",
+   "kind": "check",
+   "category": "判定事件",
+   "text": "一株细小的黄金树苗从石缝里探出来，叶脉里流光缓缓游走。",
+   "dc": 10,
+   "success": {
+    "text": "你跪下默祷，暖流自胸口散开，伤口在金光里收拢。",
+    "effects": [
+     {
+      "type": "heal",
+      "target": "team",
+      "value": 2
+     }
+    ]
+   },
+   "failure": {
+    "text": "金叶颤了颤，光便暗了下去。什么也没发生。",
+    "effects": []
+   }
+  },
+  "merchant": {
+   "name": "神秘商人",
+   "kind": "choice",
+   "category": "选择事件",
+   "text": "披着破布的人坐在路旁，膝上摊着几件来路不明的甲片。「血也是钱。」他说。",
+   "options": [
+    {
+     "key": "A",
+     "label": "交出 2 点血，换 1 点护甲",
+     "effects": [
+      {
+       "type": "damage",
+       "target": "actor",
+       "value": 2
+      },
+      {
+       "type": "stat_buff",
+       "target": "actor",
+       "stat": "armor",
+       "value": 1,
+       "scope": "run"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "label": "什么都不买，直接离开",
+     "effects": []
+    }
+   ]
+  },
+  "abandoned_camp": {
+   "name": "废弃营地",
+   "kind": "choice",
+   "category": "选择事件",
+   "text": "一圈塌了半边的帐篷，火堆还留着余温。有人在附近，也说不定已经没有人了。",
+   "options": [
+    {
+     "key": "A",
+     "label": "翻找营地（D20 ≥ 11 得护甲 +1，失败受 1 点伤害）",
+     "roll": {
+      "dc": 11,
+      "success": {
+       "text": "帐篷底下压着一副还算完整的胸甲。",
+       "effects": [
+        {
+         "type": "stat_buff",
+         "target": "actor",
+         "stat": "armor",
+         "value": 1,
+         "scope": "run"
+        }
+       ]
+      },
+      "failure": {
+       "text": "你踢翻了一只铁锅，埋在灰里的尖桩划破了小腿。",
+       "effects": [
+        {
+         "type": "damage",
+         "target": "actor",
+         "value": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "key": "B",
+     "label": "在火堆边休息，全队回复 1 点血",
+     "effects": [
+      {
+       "type": "heal",
+       "target": "team",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  "grace_site": {
+   "name": "赐福之地",
+   "kind": "rest",
+   "category": "恢复事件",
+   "text": "一小片金色的光点悬在地面上方，靠近时连骨头里的酸痛都淡了。",
+   "effects": [
+    {
+     "type": "heal",
+     "target": "team",
+     "value": 3
+    }
+   ]
+  },
+  "tarnished_remains": {
+   "name": "褪色者遗骸",
+   "kind": "rest",
+   "category": "恢复事件",
+   "text": "一具褪色者的尸骸靠在石壁上，甲片还能用，身上还留着一点没散尽的赐福。",
+   "effects": [
+    {
+     "type": "heal",
+     "target": "team",
+     "value": 1
+    },
+    {
+     "type": "stat_buff",
+     "target": "team",
+     "stat": "armor",
+     "value": 1,
+     "scope": "floor"
+    }
+   ]
+  }
+ },
+ "battles": {
+  "godrick_soldier": {
+   "name": "葛瑞克的士兵",
+   "hp": 10,
+   "attack": 1,
+   "hit_dc": 9,
+   "dodge_dc": 9,
+   "mechanics": []
+  },
+  "demihuman": {
+   "name": "亚人首领",
+   "hp": 11,
+   "attack": 1,
+   "hit_dc": 10,
+   "dodge_dc": 9,
+   "mechanics": []
+  },
+  "rotten_hound": {
+   "name": "腐败猎犬",
+   "hp": 12,
+   "attack": 1,
+   "hit_dc": 10,
+   "dodge_dc": 10,
+   "mechanics": []
+  },
+  "crystal_soldier": {
+   "name": "结晶士兵",
+   "hp": 13,
+   "attack": 1,
+   "hit_dc": 11,
+   "dodge_dc": 10,
+   "mechanics": []
+  },
+  "fire_monk": {
+   "name": "火焰修士",
+   "hp": 14,
+   "attack": 2,
+   "hit_dc": 10,
+   "dodge_dc": 11,
+   "mechanics": []
+  },
+  "snow_troll": {
+   "name": "雪原巨魔",
+   "hp": 15,
+   "attack": 2,
+   "hit_dc": 10,
+   "dodge_dc": 11,
+   "mechanics": []
+  }
+ },
+ "bosses": {
+  "malenia": {
+   "name": "米凯拉的锋刃 · 玛莲妮亚",
+   "hp": 15,
+   "attack": 1,
+   "hit_dc": 8,
+   "dodge_dc": 11,
+   "mechanics": [
+    {
+     "id": "scarlet_rot",
+     "type": "on_dodge_fail_extra_damage",
+     "value": 1,
+     "name": "猩红腐败"
+    },
+    {
+     "id": "waterfowl",
+     "type": "attack_bonus_every_n_turns",
+     "every": 3,
+     "bonus": 1,
+     "duration_turns": 1,
+     "name": "水鸟乱舞"
+    }
+   ]
+  },
+  "morgott": {
+   "name": "赐福 · 蒙葛特",
+   "hp": 17,
+   "attack": 1,
+   "hit_dc": 9,
+   "dodge_dc": 10,
+   "mechanics": [
+    {
+     "id": "golden_order",
+     "type": "hit_dc_bonus_below_hp_pct",
+     "pct": 50,
+     "bonus": 1,
+     "name": "黄金律法"
+    },
+    {
+     "id": "cursed_blood",
+     "type": "on_player_nat1_damage",
+     "value": 1,
+     "name": "咒血"
+    }
+   ]
+  },
+  "hoarah_loux": {
+   "name": "战士 · 荷莱鲁",
+   "hp": 14,
+   "attack": 1,
+   "hit_dc": 7,
+   "dodge_dc": 11,
+   "mechanics": [
+    {
+     "id": "war_cry",
+     "type": "attack_bonus_every_n_turns",
+     "every": 2,
+     "bonus": 1,
+     "duration_turns": 1,
+     "name": "战吼"
+    },
+    {
+     "id": "unyielding",
+     "type": "revive_once_at_hp",
+     "hp": 10,
+     "name": "不屈"
+    }
+   ]
+  },
+  "rennala": {
+   "name": "满月女王 · 蕾娜菈",
+   "hp": 15,
+   "attack": 1,
+   "hit_dc": 9,
+   "dodge_dc": 11,
+   "mechanics": [
+    {
+     "id": "full_moon",
+     "type": "aoe_d20_check_every_n_turns",
+     "every": 3,
+     "threshold": 10,
+     "damage": 1,
+     "name": "满月魔法"
+    },
+    {
+     "id": "summon",
+     "type": "dc_mod_below_hp_pct",
+     "pct": 50,
+     "hit_dc": -1,
+     "dodge_dc": 1,
+     "name": "召唤"
+    }
+   ]
+  }
+ },
+ "final_boss": {
+  "name": "拉达冈与艾尔登之兽",
+  "phases": [
+   {
+    "name": "黄金律法 · 拉达冈",
+    "hp": 15,
+    "attack": 1,
+    "hit_dc": 8,
+    "dodge_dc": 11,
+    "mechanics": [
+     {
+      "id": "radagon_order",
+      "type": "attack_bonus_every_n_turns",
+      "every": 3,
+      "bonus": 1,
+      "duration_turns": 1,
+      "name": "黄金律法"
+     },
+     {
+      "id": "holy_light",
+      "type": "on_dodge_fail_extra_damage",
+      "value": 1,
+      "name": "圣光"
+     }
+    ]
+   },
+   {
+    "name": "艾尔登之兽",
+    "hp": 20,
+    "attack": 1,
+    "hit_dc": 9,
+    "dodge_dc": 11,
+    "mechanics": [
+     {
+      "id": "star_beast_rage",
+      "type": "attack_bonus_every_n_turns",
+      "every": 2,
+      "bonus": 1,
+      "duration_turns": 1,
+      "name": "星兽之怒"
+     },
+     {
+      "id": "golden_wave",
+      "type": "aoe_d20_check_every_n_turns",
+      "every": 3,
+      "threshold": 12,
+      "damage": 1,
+      "name": "黄金波动"
+     },
+     {
+      "id": "death_throes",
+      "type": "attack_bonus_below_hp_pct",
+      "pct": 25,
+      "bonus": 1,
+      "name": "濒死反扑"
+     }
+    ]
+   }
+  ]
+ },
+ "floors": [
+  {
+   "floor": 1,
+   "name": "宁姆格福 · 外围",
+   "kind": "normal",
+   "event_count": [
+    1,
+    2
+   ],
+   "event_pool": [
+    "wandering_knight",
+    "rotten_kindred",
+    "alexander_pact",
+    "erdtree_prayer",
+    "merchant",
+    "abandoned_camp",
+    "grace_site",
+    "tarnished_remains"
+   ],
+   "battle_pool": [
+    "godrick_soldier",
+    "demihuman"
+   ]
+  },
+  {
+   "floor": 2,
+   "name": "啜泣半岛 · 洞窟",
+   "kind": "normal",
+   "event_count": [
+    1,
+    2
+   ],
+   "event_pool": [
+    "wandering_knight",
+    "rotten_kindred",
+    "alexander_pact",
+    "erdtree_prayer",
+    "merchant",
+    "abandoned_camp",
+    "grace_site",
+    "tarnished_remains"
+   ],
+   "battle_pool": [
+    "rotten_hound",
+    "crystal_soldier"
+   ]
+  },
+  {
+   "floor": 3,
+   "name": "王城 · 灰烬回廊",
+   "kind": "elite",
+   "event_count": [
+    1,
+    1
+   ],
+   "event_pool": [
+    "alexander_pact",
+    "erdtree_prayer",
+    "merchant",
+    "abandoned_camp",
+    "grace_site",
+    "tarnished_remains"
+   ],
+   "boss_pool": [
+    "malenia",
+    "morgott",
+    "hoarah_loux",
+    "rennala"
+   ]
+  },
+  {
+   "floor": 4,
+   "name": "巨人山顶 · 雪原",
+   "kind": "normal",
+   "event_count": [
+    1,
+    2
+   ],
+   "event_pool": [
+    "wandering_knight",
+    "rotten_kindred",
+    "alexander_pact",
+    "erdtree_prayer",
+    "merchant",
+    "abandoned_camp",
+    "grace_site",
+    "tarnished_remains"
+   ],
+   "battle_pool": [
+    "fire_monk",
+    "snow_troll"
+   ]
+  },
+  {
+   "floor": 5,
+   "name": "黄金树内 · 最终之战",
+   "kind": "final",
+   "event_count": [
+    1,
+    1
+   ],
+   "event_pool": [
+    "grace_site",
+    "tarnished_remains",
+    "erdtree_prayer"
+   ]
+  }
+ ]
+}

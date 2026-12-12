@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "classes": [
+    {
+      "id": "samurai",
+      "name": "武士",
+      "hp": 10,
+      "attack": 1,
+      "dexterity": 3,
+      "armor": 0,
+      "desc": "出身芦原的武者。血厚，出手轻，身法极稳——闪避判定最容易过。"
+    },
+    {
+      "id": "astrologer",
+      "name": "观星者",
+      "hp": 7,
+      "attack": 3,
+      "dexterity": 1,
+      "armor": 0,
+      "desc": "卡利亚的观星者。血薄，一击最重，但笨手笨脚，容易被 Boss 打中。"
+    },
+    {
+      "id": "prophet",
+      "name": "祷告师",
+      "hp": 7,
+      "attack": 2,
+      "dexterity": 3,
+      "armor": 0,
+      "desc": "盲眼的祷告师。血量与身法都尚可，伤害居中，是最稳的一手。"
+    }
+  ]
+}
